@@ -12,3 +12,4 @@ Arquivos principais:
 - sql/schema.sql : schema SQLite (criado automaticamente)
 - public/* : front-end (HTML/JS/CSS)
 - uploads/ : onde atestados são salvos
+# SaudeBemEstar
