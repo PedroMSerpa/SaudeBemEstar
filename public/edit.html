@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Editar</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body>
+<div class="container">
+  <a href="/" class="button">Voltar</a>
+  <h1>Editar</h1>
+  <form id="editForm" enctype="multipart/form-data">
+    <input type="hidden" name="id" id="pid">
+    <div class="form-row"><label class="label">Nome</label><input name="nome" id="nome"></div>
+    <div class="form-row"><label class="label">Emergência 1</label><input name="emergencia1" id="em1"></div>
+    <div class="form-row"><label class="label">Emergência 2</label><input name="emergencia2" id="em2"></div>
+    <div class="form-row"><label class="label">Comorbidade</label>
+      <select name="comorbidade" id="comorbidade"><option>Nenhuma</option><option>Cardiovascular</option><option>Diabetes</option><option>Fisica</option><option>Outro</option></select>
+    </div>
+    <div class="form-row"><label class="label">Nível</label><input name="nivel" id="nivel" type="number" min="0" max="3"></div>
+    <div class="form-row"><label class="label">Altura (m)</label><input name="altura" id="altura" step="0.01"></div>
+    <div class="form-row"><label class="label">Peso (kg)</label><input name="peso" id="peso" step="0.1"></div>
+    <div class="form-row"><label class="label">Atestado Médico (trocar)</label><input type="file" name="atestado" accept=".pdf,image/*"></div>
+    <div><button type="submit" class="button">Salvar</button></div>
+  </form>
+  <div id="msg"></div>
+</div>
+<script>
+async function load(){
+  const qs = new URLSearchParams(location.search);
+  const id = qs.get('id');
+  if(!id) return location.href='/';
+  const r = await fetch('/api/person/'+id);
+  const p = await r.json();
+  document.getElementById('pid').value=p.id;
+  document.getElementById('nome').value=p.nome||'';
+  document.getElementById('em1').value=p.emergencia1||'';
+  document.getElementById('em2').value=p.emergencia2||'';
+  document.getElementById('comorbidade').value=p.comorbidade||'Nenhuma';
+  document.getElementById('nivel').value=p.nivel||0;
+  document.getElementById('altura').value=p.altura||'';
+  document.getElementById('peso').value=p.peso||'';
+}
+document.getElementById('editForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const id = document.getElementById('pid').value;
+  const f = new FormData(e.target);
+  const res = await fetch('/api/person/'+id,{method:'PUT', body:f});
+  const j = await res.json();
+  if(j.ok) location.href = '/view.html?id='+id;
+  else document.getElementById('msg').innerText='Erro';
+});
+load();
+</script>
+</body>
+</html>

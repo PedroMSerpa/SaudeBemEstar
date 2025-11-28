@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Adicionar Pessoa</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body>
+<div class="container">
+  <h1>Adicionar Pessoa</h1>
+  <form id="addForm" enctype="multipart/form-data">
+    <div class="form-row"><label class="label">Nome</label><input name="nome" required></div>
+    <div class="form-row"><label class="label">Data de Nascimento</label><input type="date" name="data_nascimento"></div>
+    <div class="form-row"><label class="label">Contato 1</label><input name="contato1"></div>
+    <div class="form-row"><label class="label">Contato 2</label><input name="contato2"></div>
+    <div class="form-row"><label class="label">Emergência 1 (telefone)</label><input name="emergencia1" required></div>
+    <div class="form-row"><label class="label">Emergência 2 (telefone)</label><input name="emergencia2" required></div>
+    <div class="form-row"><label class="label">Comorbidade</label>
+      <select name="comorbidade">
+        <option value="Nenhuma">Nenhuma</option>
+        <option value="Cardiovascular">Cardiovascular</option>
+        <option value="Diabetes">Diabetes</option>
+        <option value="Fisica">Fisica</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </div>
+    <div class="form-row"><label class="label">Nível (0-3)</label><input name="nivel" type="number" min="0" max="3" value="0" required></div>
+    <div class="form-row"><label class="label">Observações</label><textarea name="observacoes"></textarea></div>
+    <div class="form-row"><label class="label">Altura (m)</label><input name="altura" step="0.01" required></div>
+    <div class="form-row"><label class="label">Peso (kg)</label><input name="peso" step="0.1" required></div>
+    <div class="form-row"><label class="label">Atestado Médico (PDF/JPG)</label><input type="file" name="atestado" accept=".pdf,image/*" required></div>
+    <div style="display:flex;gap:8px"><button type="submit" class="button">Salvar</button> <a href="/" class="button" style="text-decoration:none;display:inline-block">Voltar</a></div>
+  </form>
+  <div id="msg"></div>
+</div>
+<script>
+document.getElementById('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const res = await fetch('/api/person',{method:'POST', body: f});
+  const j = await res.json();
+  if (j.ok) location.href = '/';
+  else document.getElementById('msg').innerText = 'Erro: ' + (j.error || '---');
+});
+</script>
+</body>
+</html>

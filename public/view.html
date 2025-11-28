@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Ficha</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body>
+<div class="container">
+  <a href="/" class="button">Voltar</a>
+  <h1 id="nome">Ficha</h1>
+  <div id="status"></div>
+  <div id="dados"></div>
+  <div id="acoes"></div>
+</div>
+<script>
+async function load(){
+  const qs = new URLSearchParams(location.search);
+  const id = qs.get('id');
+  if(!id) return location.href='/';
+  const r = await fetch('/api/person/'+id);
+  if(!r.ok) return alert('Não encontrado');
+  const p = await r.json();
+  document.getElementById('nome').innerText = p.nome;
+  function colorClass(p){
+    if(p.nivel==3 || p.comorbidade==='Cardiovascular') return 'status-red';
+    if(p.nivel==2 || p.comorbidade==='Diabetes') return 'status-orange';
+    if(p.nivel==1 || p.comorbidade==='Fisica') return 'status-yellow';
+    if(p.comorbidade==='Outro') return 'status-blue';
+    if(p.nivel==0 || p.comorbidade==='Nenhuma') return 'status-green';
+    return 'status-green';
+  }
+  const statusDiv = document.getElementById('status');
+  const cls = colorClass(p);
+  statusDiv.innerHTML = `<span class="badge ${cls}">${p.comorbidade || 'Nenhuma'} — Nível ${p.nivel}</span>`;
+  document.getElementById('dados').innerHTML = `
+    <p><strong>Contatos:</strong> ${p.contato1||''} / ${p.contato2||''}</p>
+    <p><strong>Emergência:</strong> ${p.emergencia1} / ${p.emergencia2}</p>
+    <p><strong>Altura:</strong> ${p.altura || '-'} m — <strong>Peso:</strong> ${p.peso || '-'} kg</p>
+    <p><strong>IMC:</strong> ${p.imc || '-'} — <em>${p.imc_classificacao || ''}</em></p>
+    <p><strong>Última atualização do IMC:</strong> ${p.last_imc_update || 'Nunca'}</p>
+    <p><strong>Observações:</strong> ${p.observacoes || '-'}</p>
+    <p><strong>Atestado:</strong> ${p.atestado_filename ? `<a href="/atestado/${p.atestado_filename}" target="_blank">Abrir</a>` : 'Nenhum'}</p>
+  `;
+  const last = p.last_imc_update ? new Date(p.last_imc_update) : null;
+  if(!last || ( (Date.now() - last.getTime()) > (30*24*3600*1000) )){
+    document.getElementById('acoes').innerHTML = '<div class="needs-update">Atualizar IMC este mês</div>';
+  } else {
+    document.getElementById('acoes').innerHTML = '';
+  }
+  document.getElementById('acoes').innerHTML += `<div style="margin-top:8px"><a class="button" href="/edit.html?id=${p.id}">Editar</a> <button id="delBtn" class="button">Excluir</button></div>`;
+  document.getElementById('delBtn').addEventListener('click', async ()=>{
+    if(!confirm('Confirmar exclusão?')) return;
+    const rr = await fetch('/api/person/'+p.id,{method:'DELETE'});
+    const jj = await rr.json();
+    if(jj.ok) location.href='/';
+    else alert('Erro');
+  });
+}
+load();
+</script>
+</body>
+</html>

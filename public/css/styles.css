@@ -1,0 +1,16 @@
+body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+.container{max-width:900px;margin:0 auto}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid #ddd;padding:8px}
+.badge{padding:4px 8px;border-radius:6px;color:#fff;font-weight:600}
+.status-green{background:#2ecc71}
+.status-red{background:#e74c3c}
+.status-orange{background:#e67e22}
+.status-yellow{background:#f1c40f;color:#000}
+.status-blue{background:#3498db}
+.needs-update{background:#8e44ad;color:#fff;padding:4px 8px;border-radius:6px}
+.filters{margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.button{padding:8px 12px;border-radius:6px;background:#2d9cdb;color:#fff;text-decoration:none;border:none}
+.form-row{margin-bottom:8px}
+.label{display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:6px;border:1px solid #ccc;border-radius:4px}
